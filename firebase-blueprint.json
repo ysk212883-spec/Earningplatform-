@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server-managed admin UID marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["createdAt"]
+    },
+    "SellerConfig": {
+      "title": "SellerConfig",
+      "description": "Official seller UPI payment settings managed by admin.",
+      "type": "object",
+      "properties": {
+        "upiId": { "type": "string", "description": "Official merchant UPI ID." },
+        "merchantName": { "type": "string", "description": "Display merchant name." },
+        "supportEmail": { "type": "string", "description": "Customer support contact email." },
+        "supportHours": { "type": "string", "description": "Support operating hours." },
+        "updatedBy": { "type": "string", "description": "Admin UID that updated settings." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["upiId", "merchantName", "updatedAt"]
+    },
+    "CreditPackage": {
+      "title": "CreditPackage",
+      "description": "Gaming credit SKU displayed in the catalogue.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Package display title." },
+        "description": { "type": "string", "description": "Clear non-misleading gaming credit description." },
+        "priceInr": { "type": "integer", "description": "Price in Indian Rupees." },
+        "credits": { "type": "integer", "description": "Base gaming credits included." },
+        "bonusCredits": { "type": "integer", "description": "Promotional bonus gaming credits." },
+        "tier": { "type": "string", "enum": ["STANDARD", "PRO", "VIP", "SOVEREIGN"] },
+        "sortOrder": { "type": "integer", "description": "Display order 1..10." },
+        "active": { "type": "boolean", "description": "Whether package is available for purchase." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "description", "priceInr", "credits", "bonusCredits", "tier", "sortOrder", "active", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and available gaming credits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Customer full name." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "phoneNumber": { "type": "string", "description": "10-digit Indian mobile number." },
+        "gamerTag": { "type": "string", "description": "Optional in-game player ID." },
+        "defaultUpiId": { "type": "string", "description": "Optional customer UPI ID." },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "creditsBalance": { "type": "integer", "description": "Available gaming credits (admin-credited only)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "role", "creditsBalance", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Gaming credit purchase order submitted with UPI reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerUpiId": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageTitle": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "credits": { "type": "integer" },
+        "utrNumber": { "type": "string" },
+        "sellerUpiId": { "type": "string" },
+        "receiptUploaded": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "deliveryStatus": { "type": "string", "enum": ["awaiting_verification", "verifying", "delivered", "rejected"] },
+        "adminNote": { "type": "string" },
+        "verifiedBy": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "packageId",
+        "packageTitle",
+        "priceInr",
+        "credits",
+        "utrNumber",
+        "sellerUpiId",
+        "receiptUploaded",
+        "status",
+        "deliveryStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UtrLock": {
+      "title": "UtrLock",
+      "description": "Immutable uniqueness lock preventing duplicate UTR reuse.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["orderId", "userId", "createdAt"]
+    },
+    "PaymentReceipt": {
+      "title": "PaymentReceipt",
+      "description": "Compressed JPEG payment receipt evidence linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "userId": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["orderId", "userId", "imageBase64", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Immutable credit ledger entry created upon admin order approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "utrNumber": { "type": "string" },
+        "type": { "type": "string", "enum": ["CREDIT_PURCHASE", "ADMIN_ADJUSTMENT"] },
+        "amountInr": { "type": "integer" },
+        "creditsDelta": { "type": "integer" },
+        "verifiedBy": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "orderId", "utrNumber", "type", "amountInr", "creditsDelta", "verifiedBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support request and admin resolution thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "orderId": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string" },
+        "handledBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "customerName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and operations audit log.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["customer", "admin"] },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["action", "actorUid", "actorRole", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Server-managed administrator UID allowlist."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SellerConfig" },
+      "description": "Official seller UPI and support configuration."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/CreditPackage" },
+      "description": "Catalogue of gaming credit packages."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Gaming credit purchase orders."
+    },
+    "/utr_locks/{utrNumber}": {
+      "schema": { "$ref": "#/entities/UtrLock" },
+      "description": "Immutable unique UTR registry blocking duplicate submissions."
+    },
+    "/receipts/{orderId}": {
+      "schema": { "$ref": "#/entities/PaymentReceipt" },
+      "description": "Private compressed payment receipt images."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Immutable verified payment transaction ledger."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support inquiries and admin replies."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only operational audit log."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Earning Platform",
+  "description": "Gaming credit marketplace with UPI payment verification, order tracking, customer support, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
